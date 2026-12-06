@@ -80,7 +80,18 @@ footer{max-width:980px;margin:0 auto 70px;padding:0 14px;text-align:center;color
 .mini{border-radius:16px;overflow:hidden;border:1px solid var(--line);margin:10px 0;max-width:320px}.mini .t{padding:12px;font:700 16px Roboto}.mini .bd{padding:12px;display:flex;flex-direction:column;gap:8px}.mini .b1{border-radius:12px;padding:10px;text-align:center;font-weight:700}.mini .cd{border-radius:12px;padding:10px;border:1px solid #0001;font-size:14px}
 .vz{display:flex;align-items:center;gap:8px;font:700 12px/1 Roboto,Arial;letter-spacing:.18em;margin-bottom:12px;opacity:.95}.vzm{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#fff;color:var(--p);letter-spacing:0;font-size:12px}
 footer{max-width:980px;margin:0 auto 70px;padding:0 14px;text-align:center;color:var(--mut);font-size:12px}
-header{background:#0B1E33!important}header h1{margin-top:6px}header p{color:#CFEFF0}.vzl{height:64px;display:block;margin:-6px 0 0 -8px}.vzs{font:600 11px/1 'Courier New',monospace;letter-spacing:.08em;color:#0ECFCF;margin:2px 0 14px}.bar i{background:#0ECFCF!important}.fmark{width:44px;height:44px;border-radius:12px;display:block;margin:0 auto 8px}footer a{color:inherit}</style></head><body>
+header{background:#0B1E33!important}header h1{margin-top:6px}header p{color:#CFEFF0}.vzl{height:64px;display:block;margin:-6px 0 0 -8px}.vzs{font:600 11px/1 'Courier New',monospace;letter-spacing:.08em;color:#0ECFCF;margin:2px 0 14px}.bar i{background:#0ECFCF!important}.fmark{width:44px;height:44px;border-radius:12px;display:block;margin:0 auto 8px}footer a{color:inherit}
+.opt2 .pickb{display:block;margin-top:8px;min-height:44px;line-height:44px;border-radius:12px;background:var(--p);color:#fff;font-weight:700;font-size:14px}.opt2.sel .pickb{background:#0B7A57}.opt2 img{cursor:zoom-in}
+.tapnote{font-size:13px;color:var(--mut);margin:0 0 4px}
+#vw{position:fixed;inset:0;z-index:100;background:#0B1E33;display:none;flex-direction:column;height:100dvh}#vw.on{display:flex}
+#vw .vt{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;flex:none}#vw .vt b{flex:1;font-size:15px;line-height:1.25}#vw .vt span{display:block;font-size:12px;font-weight:400;color:#9fe;opacity:.9}
+#vw .vx{width:48px;height:48px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font-size:24px;flex:none}
+#vw .vi{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 6px;touch-action:pan-y;position:relative}#vw .vi img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;background:#fff}
+#vw .vn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;border-radius:12px;background:#0B1E33b3;color:#fff;font-size:26px}#vw .vn.l{left:6px}#vw .vn.r{right:6px}
+#vw .vb{display:flex;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));flex:none}
+#vw .vb button{min-height:52px;border-radius:14px;border:0;font:700 16px Roboto,Arial;color:#fff}#vw .vc{flex:1;background:#2F5BFF}#vw .vc.sel{background:#0B7A57}#vw .vs{width:52px;background:#ffffff26}
+#vw .vd{display:flex;gap:6px;justify-content:center;padding:4px 0 2px;flex:none}#vw .vd i{width:8px;height:8px;border-radius:50%;background:#ffffff55}#vw .vd i.on{background:#0ECFCF}
+</style></head><body>
 <header><img class="vzl" src="brand/vz-lockup.png" alt="Vector Zero"><div class="vzs">A student-led tech studio · Lusaka, Zambia</div><h1>Design your app</h1><p>About 15 minutes. Your answers save on this device as you go, so you can leave and come back.</p></header>
 <main class="wide">
 <section><h2>About</h2><p class="hint">Open any of these for background.</p>
@@ -110,7 +121,7 @@ header{background:#0B1E33!important}header h1{margin-top:6px}header p{color:#CFE
 <section><h2>4. Colours</h2><p class="hint">We want the app bright and lively. Choose how bright, then one of the six colour options, then change any colour you like.</p>
 <label>How bright should it be?</label>
 <div class="row"><label class="chip"><input type="radio" name="br" data-k="Brightness" value="Soft and calm"> Soft and calm</label><label class="chip"><input type="radio" name="br" data-k="Brightness" value="Bright"> Bright</label><label class="chip"><input type="radio" name="br" data-k="Brightness" value="Very bright and bold"> Very bright and bold</label><label class="chip"><input type="radio" name="br" data-k="Mode" value="Dark mode"> Dark mode</label></div>
-<label>Six colour options. Each picture shows the Home screen in that colour. Tap the one you like best.</label><div class="sw" id="pals"></div>
+<label>Six colour options. Each picture shows the Home screen in that colour. Tap a picture to see it full screen, or tap the name to choose it.</label><div class="sw" id="pals"></div>
 <label>Your own colours</label><div id="tones"></div>
 <div class="mini" id="mini"><div class="t" id="mt">Kwacha Yield</div><div class="bd" id="mb"><div class="cd" id="mc">Total face value held<br><b style="font-size:22px">K 10,000.00</b></div><div class="b1" id="m1">Calculate</div><div class="b1" id="m2">Sell early</div></div></div>
 <button type="button" class="alt" id="resetCol">Clear my colours</button>
@@ -144,7 +155,7 @@ header{background:#0B1E33!important}header h1{margin-top:6px}header p{color:#CFE
 <section><h2>9. Send it to us</h2><p class="hint">Your phone will offer WhatsApp, email and so on, with your answers and images attached.</p>
 <button class="main" id="send">Send my answers</button><button class="alt" id="copy">Copy my answers as text</button><p id="msg" class="hint"></p></section>
 </main><footer><img class="fmark" src="brand/vz-mark.png" alt="Vector Zero">Prepared by <b>Vector Zero</b>, Lusaka. From zero to built. Kwacha Yield is a university final-year project: all data shown is simulated.</footer>
-<div class="zoom" id="zoom"><img alt=""></div><div class="bar"><div><i id="pb"></i></div><span id="pt">0%</span></div>
+<div id="vw" role="dialog" aria-modal="true" aria-label="Screen viewer"><div class="vt"><b id="vtt"></b><button type="button" class="vx" id="vcl" aria-label="Close">✕</button></div><div class="vi" id="vi"><button type="button" class="vn l" id="vpr" aria-label="Previous design">‹</button><img id="vimg" alt=""><button type="button" class="vn r" id="vnx" aria-label="Next design">›</button></div><div class="vd" id="vdots"></div><div class="vb"><button type="button" class="vc" id="vch">Choose this design</button></div></div><div class="bar"><div><i id="pb"></i></div><span id="pt">0%</span></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const KEY="kyq4";let S={};try{S=JSON.parse(localStorage[KEY]||"{}")}catch(e){}
@@ -167,19 +178,30 @@ $("#rates").innerHTML=RATES.map((r,i)=>`<div class=rate><b>${r}</b><div class=ro
 $("#bestscr").innerHTML=SCR.map(s=>`<label class=chip><input type=checkbox data-k="Best screens" value="${s[1]}"> ${s[1]}</label>`).join("");
 // screens
 function pick(id){return S.pick[id]=S.pick[id]||{choice:"",n:[],y:[],note:""}}
-function drawScreens(){$("#screens").innerHTML=SCR.map(([id,name])=>{const p=pick(id);return `${GROUPS[id]?`<h2 style="margin:22px 0 0;font-size:19px;color:var(--p)">${GROUPS[id]}</h2>`:""}<div class=scr id="s_${id}"><h3>${name}</h3><p class=desc>${p.choice?"You chose: "+(p.choice==="current"?"the current app screen":p.choice==="other"?"something else":"design "+p.choice):"Swipe and tap the one you like"}</p>
+function drawScreens(){$("#screens").innerHTML=SCR.map(([id,name])=>{const p=pick(id);return `${GROUPS[id]?`<h2 style="margin:22px 0 0;font-size:19px;color:var(--p)">${GROUPS[id]}</h2>`:""}<div class=scr id="s_${id}"><h3>${name}</h3><p class=desc>${p.choice?"You chose: "+(p.choice==="current"?"the current app screen":p.choice==="other"?"something else":"design "+p.choice):"Swipe sideways. Tap a picture to see it full screen."}</p>
 <div class=strip>
-<button type=button class="opt2 cur ${p.choice==="current"?"sel":""}" data-s="${id}" data-c="current"><img src="screens/current_${id}.jpg" alt="Current ${name}" onerror="this.closest('.opt2').remove()"><b>Current app</b><span>How it is today</span></button>
-${DIRS.map(d=>`<button type=button class="opt2 ${p.choice===d[0]?"sel":""}" data-s="${id}" data-c="${d[0]}"><img src="screens/${id}_${d[0]}.jpg" alt="${name}, ${d[1]}" loading=lazy><b>${d[1]}</b><span>${d[2]}</span><span class=zb data-z="screens/${id}_${d[0]}.jpg">Enlarge</span></button>`).join("")}
-<button type=button class="opt2 ${p.choice==="other"?"sel":""}" data-s="${id}" data-c="other" style="display:grid;place-items:center;min-height:200px"><b>None of these</b><span>I will describe what I want below</span></button></div>
+<div class="opt2 cur ${p.choice==="current"?"sel":""}" data-s="${id}" data-c="current"><img src="screens/current_${id}.jpg" alt="Current ${name}" data-v="${id}|current" onerror="this.closest('.opt2').remove()"><b>Current app</b><span>How it is today</span><span class=pickb data-pick>${p.choice==="current"?"Chosen ✓":"Choose this one"}</span></div>
+${DIRS.map(d=>`<div class="opt2 ${p.choice===d[0]?"sel":""}" data-s="${id}" data-c="${d[0]}"><img src="screens/${id}_${d[0]}.jpg" alt="${name}, ${d[1]}" loading=lazy data-v="${id}|${d[0]}"><b>${d[1]}</b><span>${d[2]}</span><span class=pickb data-pick>${p.choice===d[0]?"Chosen ✓":"Choose this design"}</span></div>`).join("")}
+<div class="opt2 ${p.choice==="other"?"sel":""}" data-s="${id}" data-c="other" style="display:grid;place-items:center;min-height:200px"><b>None of these</b><span>I will describe what I want below</span><span class=pickb data-pick>${p.choice==="other"?"Chosen ✓":"Choose this"}</span></div></div>
 <fieldset class=why><legend>What do you dislike on this screen?</legend><div class=row>${REASONS.map(w=>`<label class=chip><input type=checkbox data-n="${id}" value="${w}" ${p.n.includes(w)?"checked":""}> ${w}</label>`).join("")}</div></fieldset>
 <fieldset class=why><legend>What do you like?</legend><div class=row>${LIKES.map(w=>`<label class=chip><input type=checkbox data-y="${id}" value="${w}" ${p.y.includes(w)?"checked":""}> ${w}</label>`).join("")}</div></fieldset>
 <label>What should we move, add, remove or change on this screen?</label><textarea data-note="${id}">${p.note||""}</textarea></div>`}).join("");
- $$(".opt2").forEach(b=>b.onclick=e=>{const z=e.target.closest("[data-z]");if(z){$("#zoom img").src=z.dataset.z;$("#zoom").classList.add("on");return}pick(b.dataset.s).choice=b.dataset.c;save();const keep=window.scrollY,st=$("#s_"+b.dataset.s+" .strip").scrollLeft;drawScreens();$("#s_"+b.dataset.s+" .strip").scrollLeft=st;window.scrollTo(0,keep)});
+ $$(".opt2").forEach(b=>b.onclick=e=>{const im=e.target.closest("img[data-v]");if(im){openV(...im.dataset.v.split("|"));return}const k=b.dataset.s,st=$("#s_"+k+" .strip").scrollLeft;pick(k).choice=b.dataset.c;save();const keep=window.scrollY;drawScreens();$("#s_"+k+" .strip").scrollLeft=st;window.scrollTo(0,keep)});
  $$("[data-n]").forEach(c=>c.onchange=()=>{pick(c.dataset.n).n=$$(`[data-n="${c.dataset.n}"]:checked`).map(x=>x.value);save()});
  $$("[data-y]").forEach(c=>c.onchange=()=>{pick(c.dataset.y).y=$$(`[data-y="${c.dataset.y}"]:checked`).map(x=>x.value);save()});
  $$("[data-note]").forEach(t=>t.oninput=()=>{pick(t.dataset.note).note=t.value;save()})}
-$("#zoom").onclick=e=>e.currentTarget.classList.remove("on");
+let V={e:[],i:0};
+function openE(entries,i){V={e:entries,i};$("#vw").classList.add("on");document.body.style.overflow="hidden";history.pushState({v:1},"");showV()}
+function openV(id,c){const list=[...document.querySelectorAll("#s_"+id+" img[data-v]")].map(i=>i.dataset.v.split("|")[1]);const nm=SCR.find(x=>x[0]===id)[1];
+ const e=list.map(c=>{const d=DIRS.find(x=>x[0]===c);return{src:c==="current"?`screens/current_${id}.jpg`:`screens/full/${id}_${c}.jpg`,fb:`screens/${id}_${c}.jpg`,title:nm,sub:c==="current"?"Current app":d[1],on:()=>pick(id).choice===c,toggle:()=>{const p=pick(id);p.choice=p.choice===c?"":c;save()},label:"design"}});openE(e,Math.max(0,list.indexOf(c)))}
+function openC(i){const e=PALS.map(([n,c],k)=>({src:`screens/full/colour_${k+1}.jpg`,fb:`screens/colour_${k+1}.jpg`,title:"Colour option",sub:n,on:()=>S.palName===n,toggle:()=>{if(S.palName===n){S.col={};S.palName=null}else{S.col=Object.assign({},c);S.palName=n}cols();save()},label:"colour"}));openE(e,i)}
+function showV(){const x=V.e[V.i];$("#vtt").innerHTML=x.title+"<span>"+x.sub+"  ·  "+(V.i+1)+" of "+V.e.length+"</span>";const im=$("#vimg");im.onerror=()=>{im.onerror=null;im.src=x.fb};im.src=x.src;const sel=x.on();$("#vch").textContent=sel?"Chosen ✓ (tap to undo)":"Choose this "+x.label;$("#vch").classList.toggle("sel",sel);$("#vdots").innerHTML=V.e.map((_,i)=>`<i class="${i==V.i?"on":""}"></i>`).join("");$("#vpr").style.display=V.i>0?"block":"none";$("#vnx").style.display=V.i<V.e.length-1?"block":"none"}
+function closeV(back){if(!$("#vw").classList.contains("on"))return;$("#vw").classList.remove("on");document.body.style.overflow="";if(back&&history.state&&history.state.v)history.back();const y=window.scrollY;drawScreens();cols();window.scrollTo(0,y)}
+$("#vcl").onclick=()=>closeV(true);window.addEventListener("popstate",()=>closeV(false));
+$("#vnx").onclick=()=>{if(V.i<V.e.length-1){V.i++;showV()}};$("#vpr").onclick=()=>{if(V.i>0){V.i--;showV()}};
+$("#vch").onclick=()=>{V.e[V.i].toggle();showV()};
+let tx=null;$("#vi").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});$("#vi").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(dx<-50)$("#vnx").onclick();else if(dx>50)$("#vpr").onclick()});
+document.addEventListener("keydown",e=>{if(!$("#vw").classList.contains("on"))return;if(e.key==="Escape")closeV(true);if(e.key==="ArrowRight")$("#vnx").onclick();if(e.key==="ArrowLeft")$("#vpr").onclick()});
 $("#same").onclick=()=>{const c=prompt("Which design for every screen? Type A, B, C or D");if(c&&"ABCD".includes(c.toUpperCase())&&c.length===1){SCR.forEach(s=>pick(s[0]).choice=c.toUpperCase());save();drawScreens()}};
 // colours
 $("#pals").innerHTML=PALS.map(([n,c],i)=>`<button type=button class="pal" data-i="${i}"><img src="screens/colour_${i+1}.jpg" alt="${n}"><span>${n}</span></button>`).join("");
@@ -187,7 +209,7 @@ $("#tones").innerHTML=TONES.map(([k,t])=>`<div class=tone><b>${t}</b><input type
 const lum=h=>{h=h.replace("#","");const c=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]},on=h=>lum(h)>.35?"#101A3D":"#fff";
 function cols(){const c=S.col;TONES.forEach(([k])=>{$("#tc_"+k).value=c[k]||"#ffffff";$("#tt_"+k).value=c[k]||""});$$(".pal").forEach(b=>b.classList.toggle("sel",S.palName===PALS[b.dataset.i][0]));
  const m=$("#mini"),bg=c.bg||"#F3F6FF",tx=c.text||"#101A3D",mn=c.main||"#2F5BFF",ac=c.accent||"#FFB400",hd=c.header||mn,sf=c.surf||"#fff";m.style.background=bg;m.style.color=tx;$("#mt").style.cssText=`background:${hd};color:${on(hd)}`;$("#mc").style.background=sf;$("#m1").style.cssText=`background:${mn};color:${on(mn)}`;$("#m2").style.cssText=`background:${ac};color:${on(ac)}`;$("#mt").textContent=S.name}
-$$(".pal").forEach(b=>b.onclick=()=>{S.col=Object.assign({},PALS[b.dataset.i][1]);S.palName=PALS[b.dataset.i][0];cols();save()});
+$$(".pal").forEach(b=>b.onclick=e=>{if(e.target.closest("img")){openC(+b.dataset.i);return}S.col=Object.assign({},PALS[b.dataset.i][1]);S.palName=PALS[b.dataset.i][0];cols();save()});
 TONES.forEach(([k])=>{const set=v=>{v=v.startsWith("#")?v:"#"+v;if(/^#[0-9a-f]{6}$/i.test(v)){S.col[k]=v;S.palName="Custom";cols();save()}};$("#tc_"+k).oninput=e=>set(e.target.value);$("#tt_"+k).onchange=e=>set(e.target.value)});
 $("#resetCol").onclick=()=>{S.col={};S.palName=null;cols();save()};
 // brand
