@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kwacha Yield: your design questionnaire</title>
+<title>Vector Zero · Kwacha Yield design studio</title>
 <style>
 :root{--p:#2F5BFF;--ink:#101A3D;--mut:#4B5679;--bg:#F3F6FF;--card:#fff;--line:#D3DBF2;--ok:#0B7A57}
 *{box-sizing:border-box}
@@ -36,7 +36,7 @@ button.alt{background:#E6EDFF;color:var(--p);border:0;border-radius:12px;padding
 .sw{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
 .pal{border:1.5px solid var(--line);border-radius:14px;padding:10px;background:#fff;text-align:left;width:calc(50% - 4px)}
 .pal.sel{border-color:var(--p);box-shadow:0 0 0 3px #2F5BFF33}
-.pal i{display:inline-block;width:24px;height:24px;border-radius:7px;margin-right:3px}.pal span{display:block;font-size:13px;font-weight:700;margin-top:6px}
+.pal img{width:100%;border-radius:12px;display:block}.pal i{display:inline-block;width:24px;height:24px;border-radius:7px;margin-right:3px}.pal span{display:block;font-size:13px;font-weight:700;margin-top:6px}
 .dtabs{display:flex;gap:6px;margin:8px 0 14px;position:sticky;top:0;z-index:5;background:#fff;padding:6px 0}
 .dtabs button{flex:1;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:700 14px inherit;color:var(--ink)}
 .dtabs button.on{background:var(--p);border-color:var(--p);color:#fff}.dtabs button.fav::after{content:" ★";color:#FFB400}
@@ -51,130 +51,173 @@ button.alt{background:#E6EDFF;color:var(--p);border:0;border-radius:12px;padding
 .ok{color:var(--ok);font-weight:700}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 14px;display:flex;align-items:center;gap:10px;font-size:13px;z-index:10}
 .bar div{flex:1;height:8px;background:#E6EDFF;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--p);width:0}
+
+.studio{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.studio>*{min-width:0}@media(min-width:860px){.studio{grid-template-columns:392px minmax(0,1fr);align-items:start}.stick{position:sticky;top:8px}}
+main.wide{max-width:980px}
+.modes{display:flex;gap:6px;margin:0 0 8px}.modes button{flex:1;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:700 14px inherit;color:var(--ink)}.modes button.on{background:var(--p);color:#fff;border-color:var(--p)}.modes button.mk.on{background:#7C3AED;border-color:#7C3AED}
+.snav{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.snav button{flex:none;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:99px;background:#fff;font:600 13px inherit;color:var(--ink)}.snav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ptabs{display:flex;gap:6px;margin-bottom:10px}.ptabs button{flex:1;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:700 13px inherit;color:var(--ink)}.ptabs button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.panel{display:none}.panel.on{display:block}
+.dirs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dirb{border:2px solid var(--line);border-radius:14px;padding:10px;background:#fff;text-align:left;font:inherit;color:var(--ink)}.dirb.on{border-color:var(--p);background:#EEF2FF}.dirb b{display:block;font-size:14px}.dirb i{display:inline-block;width:18px;height:18px;border-radius:5px;margin-right:2px}.dirb span{font-size:12px;color:var(--mut)}
+.blk{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}.blk b{flex:1;font-size:14px}.blk.off b{opacity:.45;text-decoration:line-through}.blk button{min-width:44px;min-height:40px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:16px;color:var(--ink)}
+.flags li{font-size:14px;margin:4px 0}.flags .h{color:#B3261E}.flags .l{color:#0B7A57}
+.lgs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.lg{border:2px solid var(--line);border-radius:14px;background:#fff;min-height:64px;display:grid;place-items:center;font:700 26px Roboto;color:var(--p)}.lg.on{border-color:var(--p);background:#EEF2FF}.lg img{width:44px;height:44px;object-fit:cover;border-radius:10px}.lg .mi{font-family:'Material Symbols Outlined';font-size:30px;font-weight:400;font-style:normal;line-height:1}
+.names{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.names button{border:1.5px solid var(--line);border-radius:99px;background:#fff;min-height:40px;padding:0 14px;font:600 13px inherit;color:var(--ink)}
+.up{border:1.5px solid var(--line);border-radius:14px;padding:10px;margin-top:10px;display:flex;gap:10px;align-items:flex-start;background:#fff}.up img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line);flex:none}.up .f{flex:1;display:flex;flex-direction:column;gap:6px}.up button.x{border:0;background:#FFDAD6;color:#410002;border-radius:10px;min-height:38px;padding:0 12px;font-weight:700}
+
+.vz{display:flex;align-items:center;gap:8px;font:700 12px/1 Roboto,Arial;letter-spacing:.18em;margin-bottom:12px;opacity:.95}.vzm{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#fff;color:var(--p);letter-spacing:0;font-size:12px}
+footer{max-width:980px;margin:0 auto 70px;padding:0 14px;text-align:center;color:var(--mut);font-size:12px}
+
+.snav,.studio,.stick{display:none}
+.scr{border:1.5px solid var(--line);border-radius:16px;padding:12px;margin:14px 0;background:#fff}.scr h3{margin:0 0 2px;font-size:17px}
+.strip{display:flex;gap:12px;overflow-x:auto;padding:8px 2px 10px;scroll-snap-type:x mandatory}
+.opt2{flex:none;width:236px;scroll-snap-align:start;border:3px solid var(--line);border-radius:18px;padding:6px;background:#fff;text-align:center;font:inherit;color:var(--ink);cursor:pointer}
+.opt2 img{width:100%;border-radius:12px;display:block}.opt2 b{display:block;margin-top:6px;font-size:14px}.opt2 span{font-size:12px;color:var(--mut)}
+.opt2.sel{border-color:var(--p);background:#EEF2FF;box-shadow:0 0 0 3px #2F5BFF33}.opt2.sel b::before{content:"✓ ";color:var(--p)}
+.opt2.cur{border-style:dashed}
+.zoom{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:50;padding:10px}.zoom img{max-height:94vh;max-width:96vw;border-radius:14px}.zoom.on{display:flex}
+.zb{display:block!important;margin-top:4px;font-size:12px;color:var(--p);font-weight:700;background:none;border:0;padding:6px 0}
+.mini{border-radius:16px;overflow:hidden;border:1px solid var(--line);margin:10px 0;max-width:320px}.mini .t{padding:12px;font:700 16px Roboto}.mini .bd{padding:12px;display:flex;flex-direction:column;gap:8px}.mini .b1{border-radius:12px;padding:10px;text-align:center;font-weight:700}.mini .cd{border-radius:12px;padding:10px;border:1px solid #0001;font-size:14px}
+.vz{display:flex;align-items:center;gap:8px;font:700 12px/1 Roboto,Arial;letter-spacing:.18em;margin-bottom:12px;opacity:.95}.vzm{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#fff;color:var(--p);letter-spacing:0;font-size:12px}
+footer{max-width:980px;margin:0 auto 70px;padding:0 14px;text-align:center;color:var(--mut);font-size:12px}
 </style></head><body>
-<header><h1>Hi Esther, let's design your app</h1><p>About 10 minutes. There are no wrong answers. Your answers save on this phone as you go, so you can come back to it.</p></header>
-<main>
+<header><div class="vz"><span class="vzm">V0</span> VECTOR ZERO <span style="opacity:.7;font-weight:500">· Lusaka</span></div><h1>Design your app</h1><p>About 15 minutes. Your answers save on this device as you go, so you can leave and come back.</p></header>
+<main class="wide">
+<section><h2>About</h2><p class="hint">Open any of these for background.</p>
+<details><summary>About Kwacha Yield</summary><p>Kwacha Yield is a companion app for understanding and tracking Government of the Republic of Zambia Treasury Bills and Bonds. It shows what a holding could earn and when it is repaid, and lets you try a <b>simulated</b> early sale that moves from Requested to Matched to Settled. Every institution, price and sale is simulated. No real money moves.</p></details>
+<details><summary>What is already fixed</summary><ul><li>The four-digit PIN lock.</li><li>The "Simulation" notice and "Estimate, before tax" labels on every screen that shows prices or returns.</li><li>The nine screens: sign in, PIN, Home, Market, security detail, calculator, portfolio, sell before maturity, alerts and settings.</li></ul><p>The look, colours, name, logo, layout and order of each screen are yours to decide.</p></details>
+<details><summary>How this works</summary><p>Section 3 shows every screen of the app, finished, in four designs. Tap the one you want for each screen, and tell us what you dislike. After that you choose colours, the app name and logo, and upload any images you want us to use. One button at the end sends everything to us.</p></details>
+<details><summary>About Vector Zero</summary><p>Vector Zero is the Lusaka studio building Kwacha Yield. Your answers go straight into the next version of the app and the screenshots used in the project report.</p></details></section>
 
-<section><h2>About</h2><p class="hint">Open any of these if you'd like a reminder.</p>
-<details><summary>About Kwacha Yield</summary><p>Kwacha Yield is the companion app for your final-year project on selling Government of the Republic of Zambia securities before they mature. It helps ordinary people:</p><ul><li>understand Treasury Bills and Government Bonds,</li><li>see what a holding could earn and when it is repaid,</li><li>try a <b>simulated</b> early sale and watch it go from Requested to Matched to Settled.</li></ul><p>Every institution, price and sale in it is simulated. No real money moves.</p></details>
-<details><summary>What is already decided</summary><ul><li>The four-digit PIN to lock the app.</li><li>The "Simulation" notice and "Estimate, before tax" labels stay on every screen that shows prices or returns.</li><li>The screens: sign in, PIN, Home, Market, security detail, calculator, portfolio, sell before maturity, alerts and settings.</li></ul><p>Everything else, the look, colours, layout and feel, is yours to choose.</p></details>
-<details><summary>About this questionnaire</summary><p>Section 1 asks where you will show the app. Section 2 asks what is wrong with the current look. Section 3 lets you <b>tap through four complete designs</b> on this page and pick. After that you choose colours, layout and details. At the end one button sends your answers (and any screenshots you add) to us.</p></details>
-<details><summary>About us</summary><p>Built by Vector Zero, Lusaka, for your project. Your answers go straight into the next version of the app and the screenshots in your report.</p></details></section>
-
-<section><h2>1. Where will you show it?</h2><p class="hint">This decides what has to look best.</p>
-<label>How will the app be seen? (tick all)</label>
-<div class="row"><label class="chip"><input type="checkbox" data-k="Shown on" value="Phone in my hand"> Phone in my hand</label><label class="chip"><input type="checkbox" data-k="Shown on" value="Lecturer's laptop or browser"> Lecturer's laptop / browser</label><label class="chip"><input type="checkbox" data-k="Shown on" value="Projector or big screen"> Projector / big screen</label><label class="chip"><input type="checkbox" data-k="Shown on" value="Screenshots in my report"> Screenshots in my report</label><label class="chip"><input type="checkbox" data-k="Shown on" value="Poster or slides"> Poster / slides</label></div>
+<section><h2>1. Where the app will be shown</h2><p class="hint">This decides which screens need to look best.</p>
+<label>How will it be seen? (tick all)</label>
+<div class="row"><label class="chip"><input type="checkbox" data-k="Shown on" value="Phone in hand"> Phone in hand</label><label class="chip"><input type="checkbox" data-k="Shown on" value="Laptop or browser"> Laptop / browser</label><label class="chip"><input type="checkbox" data-k="Shown on" value="Projector or big screen"> Projector / big screen</label><label class="chip"><input type="checkbox" data-k="Shown on" value="Screenshots in the report"> Screenshots in the report</label><label class="chip"><input type="checkbox" data-k="Shown on" value="Poster or slides"> Poster / slides</label></div>
 <label>Who will judge it?</label>
 <div class="row"><label class="chip"><input type="checkbox" data-k="Judges" value="Supervisor"> Supervisor</label><label class="chip"><input type="checkbox" data-k="Judges" value="Panel of lecturers"> Panel of lecturers</label><label class="chip"><input type="checkbox" data-k="Judges" value="Other students"> Other students</label><label class="chip"><input type="checkbox" data-k="Judges" value="Industry guests"> Industry guests</label></div>
-<label for="when">When is the presentation or hand-in?</label><input type="text" id="when" data-k="Deadline" placeholder="e.g. mid December">
+<label for="when">Presentation or hand-in date</label><input type="text" id="when" data-k="Deadline" placeholder="e.g. mid December">
 <label>Which screens must look the best? (tick up to five)</label>
-<div class="row"><label class="chip"><input type="checkbox" data-k="Best screens" value="Sign in"> Sign in</label><label class="chip"><input type="checkbox" data-k="Best screens" value="Home"> Home</label><label class="chip"><input type="checkbox" data-k="Best screens" value="Market"> Market</label><label class="chip"><input type="checkbox" data-k="Best screens" value="Security detail"> Security detail</label><label class="chip"><input type="checkbox" data-k="Best screens" value="Calculator"> Calculator</label><label class="chip"><input type="checkbox" data-k="Best screens" value="Portfolio"> Portfolio</label><label class="chip"><input type="checkbox" data-k="Best screens" value="Sell before maturity"> Sell before maturity</label><label class="chip"><input type="checkbox" data-k="Best screens" value="Alerts"> Alerts</label></div></section>
+<div class="row" id="bestscr"></div></section>
 
-<section><h2>2. The current app</h2><p class="hint">Be honest. Tap a number: 1 = I dislike it, 5 = I like it.</p><div class="scale"><span>1 dislike</span><span>5 like</span></div><div id="rates"></div>
-<label>What is the single biggest problem with the current look?</label><textarea data-k="Biggest problem"></textarea>
-<label>If the app were a person, describe it in three words</label><input type="text" data-k="Three words" placeholder="e.g. smart, friendly, bold"></section>
+<section><h2>2. The current app</h2><p class="hint">1 = dislike, 5 = like.</p><div class="scale"><span>1 dislike</span><span>5 like</span></div><div id="rates"></div>
+<label>The single biggest problem with the current look</label><textarea data-k="Biggest problem"></textarea>
+<label>Describe the app you want in three words</label><input type="text" data-k="Three words" placeholder="e.g. smart, friendly, bold"></section>
 
-<section><h2>3. Tap through four designs</h2><p class="hint">This is a working sample. <b>Tap the buttons, tabs and cards</b>: sign in, set a PIN, open the Market, try the calculator and the sell flow. Switch between A, B, C and D, then pick your favourite.</p>
-<div class="dtabs" id="dtabs"></div><div id="phone"></div><button type="button" class="alt" id="restart">Start again from sign in</button>
-<div id="dcards"></div>
-<label>Want to mix them? (for example: "colours of A with the cards of C")</label><textarea data-k="Mix directions"></textarea></section>
 
-<section><h2>4. Colours</h2><p class="hint">Pick a ready palette, or build your own below.</p>
-<div class="sw" id="pals"></div>
-<label>Or name your colours (for example: "royal blue, gold, white")</label><textarea data-k="Colour names"></textarea>
-<label>Build your own tones</label><div id="tones"></div>
-<label>Brightness</label>
-<div class="row"><label class="chip"><input type="radio" name="mode" data-k="Mode" value="Light and bright"> Light and bright</label><label class="chip"><input type="radio" name="mode" data-k="Mode" value="Dark"> Dark</label><label class="chip"><input type="radio" name="mode" data-k="Mode" value="Both, user chooses"> Both, user chooses</label></div>
+<section><h2>3. Choose the look of every screen</h2><p class="hint">All 24 screens of the app are here, grouped, each shown finished in four designs. (Two internal screens, the demo console and the set-up error page, are for us only and are not part of the look.) <b>Swipe sideways</b> to see them all, <b>tap one to choose it</b>, and tap "Enlarge" to see it bigger. Then tell us what you dislike. You can choose a different design for each screen.</p>
+<button type="button" class="alt" id="same">Choose the same design for every screen</button>
+<div id="screens"></div></section>
+
+<section><h2>4. Colours</h2><p class="hint">We want the app bright and lively. Choose how bright, then one of the six colour options, then change any colour you like.</p>
+<label>How bright should it be?</label>
+<div class="row"><label class="chip"><input type="radio" name="br" data-k="Brightness" value="Soft and calm"> Soft and calm</label><label class="chip"><input type="radio" name="br" data-k="Brightness" value="Bright"> Bright</label><label class="chip"><input type="radio" name="br" data-k="Brightness" value="Very bright and bold"> Very bright and bold</label><label class="chip"><input type="radio" name="br" data-k="Mode" value="Dark mode"> Dark mode</label></div>
+<label>Six colour options. Each picture shows the Home screen in that colour. Tap the one you like best.</label><div class="sw" id="pals"></div>
+<label>Your own colours</label><div id="tones"></div>
+<div class="mini" id="mini"><div class="t" id="mt">Kwacha Yield</div><div class="bd" id="mb"><div class="cd" id="mc">Total face value held<br><b style="font-size:22px">K 10,000.00</b></div><div class="b1" id="m1">Calculate</div><div class="b1" id="m2">Sell early</div></div></div>
+<button type="button" class="alt" id="resetCol">Clear my colours</button>
 <label>Colour mood</label>
-<div class="row"><label class="chip"><input type="checkbox" data-k="Mood" value="Trustworthy"> Trustworthy</label><label class="chip"><input type="checkbox" data-k="Mood" value="Energetic"> Energetic</label><label class="chip"><input type="checkbox" data-k="Mood" value="Calm"> Calm</label><label class="chip"><input type="checkbox" data-k="Mood" value="Premium"> Premium</label><label class="chip"><input type="checkbox" data-k="Mood" value="Youthful"> Youthful</label><label class="chip"><input type="checkbox" data-k="Mood" value="Zambian / national colours"> Zambian / national colours</label></div></section>
+<div class="row"><label class="chip"><input type="checkbox" data-k="Mood" value="Trustworthy"> Trustworthy</label><label class="chip"><input type="checkbox" data-k="Mood" value="Energetic"> Energetic</label><label class="chip"><input type="checkbox" data-k="Mood" value="Calm"> Calm</label><label class="chip"><input type="checkbox" data-k="Mood" value="Premium"> Premium</label><label class="chip"><input type="checkbox" data-k="Mood" value="Youthful"> Youthful</label><label class="chip"><input type="checkbox" data-k="Mood" value="Zambian national colours"> Zambian national colours</label></div></section>
 
-<section><h2>5. Home screen layout</h2><p class="hint">Rough sketches. Pick the ones you like (more than one is fine) and tick why.</p><div id="layouts"></div></section>
+<section><h2>5. App name and logo</h2>
+<label for="aname">App name</label><input type="text" id="aname" maxlength="28"><div class="names" id="names"></div>
+<label>Logo <span class="desc">(pick one, or upload your own)</span></label><div class="lgs" id="lgs"></div>
+<div class="mini" style="max-width:260px"><div class="t" id="lp" style="display:flex;align-items:center;gap:10px"></div></div>
+<label>Upload your own logo</label><input type="file" id="logoUp" accept="image/*">
+<label>Anything about the name or logo</label><textarea data-k="Name and logo notes" placeholder="e.g. keep the K, want a Zambian feel"></textarea></section>
 
-<section><h2>6. Screenshots you like</h2><p class="hint">Add screenshots of any app or website whose look you like (a bank, mobile money, shopping, anything). Say what you like about each.</p>
-<div class="drop"><input type="file" id="files" accept="image/*" multiple><p>Tap to choose screenshots</p></div><div class="thumbs" id="thumbs"></div>
+<section><h2>6. Your images</h2><p class="hint">Upload any image and say what it is for: a sign-in picture, a Home banner, a photo, a screenshot of an app you like. We will use them in the app.</p>
+<div class="drop"><input type="file" id="files" accept="image/*" multiple><p>Tap to choose images</p></div><div id="ups"></div>
 <label>Anything you do NOT want it to look like?</label><textarea data-k="Do not want"></textarea></section>
-
 <section><h2>7. Style details</h2>
 <label>Icons</label><div class="row"><label class="chip"><input type="radio" name="ic" data-k="Icons" value="Outlined"> Outlined</label><label class="chip"><input type="radio" name="ic" data-k="Icons" value="Filled"> Filled</label><label class="chip"><input type="radio" name="ic" data-k="Icons" value="Rounded, friendly"> Rounded, friendly</label></div>
 <label>Corners</label><div class="row"><label class="chip"><input type="radio" name="co" data-k="Corners" value="Sharp"> Sharp</label><label class="chip"><input type="radio" name="co" data-k="Corners" value="Slightly rounded"> Slightly rounded</label><label class="chip"><input type="radio" name="co" data-k="Corners" value="Very rounded"> Very rounded</label></div>
 <label>Text</label><div class="row"><label class="chip"><input type="radio" name="fo" data-k="Text style" value="Modern clean"> Modern clean</label><label class="chip"><input type="radio" name="fo" data-k="Text style" value="Classic serif headlines"> Classic serif headlines</label><label class="chip"><input type="radio" name="fo" data-k="Text style" value="Large and easy to read"> Large and easy to read</label></div>
-<label>Bottom menu (tick the tabs you want)</label><div class="row"><label class="chip"><input type="checkbox" data-k="Tabs" value="Home"> Home</label><label class="chip"><input type="checkbox" data-k="Tabs" value="Market"> Market</label><label class="chip"><input type="checkbox" data-k="Tabs" value="Calculator"> Calculator</label><label class="chip"><input type="checkbox" data-k="Tabs" value="Portfolio"> Portfolio</label><label class="chip"><input type="checkbox" data-k="Tabs" value="Alerts"> Alerts</label><label class="chip"><input type="checkbox" data-k="Tabs" value="Learn"> Learn</label><label class="chip"><input type="checkbox" data-k="Tabs" value="Help"> Help</label><label class="chip"><input type="checkbox" data-k="Tabs" value="More / Settings"> More / Settings</label></div>
-<label>Logo</label><div class="row"><label class="chip"><input type="radio" name="lg" data-k="Logo" value="Keep the K logo"> Keep the K logo</label><label class="chip"><input type="radio" name="lg" data-k="Logo" value="New logo please"> New logo please</label><label class="chip"><input type="radio" name="lg" data-k="Logo" value="No strong view"> No strong view</label></div></section>
+<label>Bottom menu tabs</label><div class="row"><label class="chip"><input type="checkbox" data-k="Tabs" value="Home"> Home</label><label class="chip"><input type="checkbox" data-k="Tabs" value="Market"> Market</label><label class="chip"><input type="checkbox" data-k="Tabs" value="Calculator"> Calculator</label><label class="chip"><input type="checkbox" data-k="Tabs" value="Portfolio"> Portfolio</label><label class="chip"><input type="checkbox" data-k="Tabs" value="Alerts"> Alerts</label><label class="chip"><input type="checkbox" data-k="Tabs" value="Learn"> Learn</label><label class="chip"><input type="checkbox" data-k="Tabs" value="Help"> Help</label><label class="chip"><input type="checkbox" data-k="Tabs" value="More / Settings"> More / Settings</label></div></section>
 
-<section><h2>8. Words and the rest</h2>
+<section><h2>7. Words and the rest</h2>
 <label>Tone of the words</label><div class="row"><label class="chip"><input type="radio" name="tn" data-k="Words tone" value="Simple and friendly"> Simple and friendly</label><label class="chip"><input type="radio" name="tn" data-k="Words tone" value="Professional"> Professional</label><label class="chip"><input type="radio" name="tn" data-k="Words tone" value="Short and direct"> Short and direct</label></div>
-<label>Any word or term that confused you in the app?</label><textarea data-k="Confusing words"></textarea>
+<label>Any word or term that confused you</label><textarea data-k="Confusing words"></textarea>
 <label>What would make you proud to show this app?</label><textarea data-k="Proud"></textarea>
 <label>Anything to remove or hide</label><textarea data-k="Remove"></textarea>
 <label>Anything else</label><textarea data-k="Other"></textarea></section>
 
-<section><h2>9. Send it to us</h2><p class="hint">Tap the button. Your phone will offer WhatsApp, email and so on, with your answers and screenshots attached.</p>
+
+<section><h2>9. Send it to us</h2><p class="hint">Your phone will offer WhatsApp, email and so on, with your answers and images attached.</p>
 <button class="main" id="send">Send my answers</button><button class="alt" id="copy">Copy my answers as text</button><p id="msg" class="hint"></p></section>
-</main><div class="bar"><div><i id="pb"></i></div><span id="pt">0%</span></div>
-<script src="proto.js"></script>
+</main><footer>Prepared by <b>Vector Zero</b>, Lusaka. Kwacha Yield is a university final-year project: all data shown is simulated.</footer>
+<div class="zoom" id="zoom"><img alt=""></div><div class="bar"><div><i id="pb"></i></div><span id="pt">0%</span></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const PALS=[["Electric & sunshine",["#2F5BFF","#6C3BFF","#FFB400","#12B886","#F3F6FF"]],["Emerald & gold",["#0B7A57","#12B886","#FFC933","#FF6B4A","#F2FBF6"]],["Sunset bright",["#FF5A36","#FFB400","#7A3BFF","#12B886","#FFF7F0"]],["Ocean & coral",["#0A84C6","#00C2C7","#FF6F61","#FFD166","#F0FAFF"]],["Royal purple",["#6C3BFF","#B14DFF","#FFB400","#12B886","#F7F3FF"]],["Zambian flag",["#198A00","#DE2010","#EF7D00","#000000","#FFFFFF"]]];
-const TONES=["Main colour","Second colour","Accent (buttons that matter)","Background","Text","Good news / gains","Warnings / losses"];
+const KEY="kyq4";let S={};try{S=JSON.parse(localStorage[KEY]||"{}")}catch(e){}
+S.pick=S.pick||{};S.col=S.col||{};S.name=S.name||"Kwacha Yield";S.logo=S.logo||{id:"K"};S.imgs=S.imgs||[];S.f=S.f||{};
+const SCR=[["signin","Sign in"],["create","Create account"],["forgot","Forgot password"],["reset","New password"],["pin","Create your PIN"],["unlock","Enter your PIN"],["home","Home"],["market","Market: securities"],["learn","Market: learn"],["detail","Security detail"],["calc","Calculator"],["portfolio","Portfolio"],["alerts","Alerts"],["addholding","Add a holding"],["holding","Holding detail"],["sellroute","Sell 1: where to sell"],["sellterms","Sell 2: what it involves"],["sellaccount","Sell 3: your account"],["sell","Sell 4: amount and price"],["sellreview","Sell 5: review and send"],["sale","Sale request status"],["sales","All sale requests"],["reminders","Reminder settings"],["settings","Settings"]];
+const GROUPS={signin:"Signing in and security",home:"The five main tabs",addholding:"Holdings and selling",reminders:"Settings"};
+const DIRS=[["A","A. Header band","Blue band, white balance card, quick-action buttons"],["B","B. Clean bank","White and green, big serif numbers, plain lists"],["C","C. Swipe cards","Colourful cards, round buttons, warm"],["D","D. Dark and bold","Dark navy, bright numbers, mint highlights"]];
+const REASONS=["Colours not bright enough","Too dark","Too plain","Too crowded","Text too small","Buttons too small","Too childish","Hard to understand","Layout is confusing","Looks old"];
+const LIKES=["Bright and lively","Easy to read","Looks modern","Simple, not crowded","Looks trustworthy","Friendly"];
+const PALS=[["1. Emerald",{main:"#0B8F63",accent:"#FFC21A",bg:"#F2FBF6",surf:"#FFFFFF",text:"#10281F",header:"#0B8F63"}],["2. Hot magenta",{main:"#D6246E",accent:"#FF8A00",bg:"#FFF3F8",surf:"#FFFFFF",text:"#2A0F1C",header:"#D6246E"}],["3. Ocean sky",{main:"#0A84C6",accent:"#FF6F61",bg:"#F0FAFF",surf:"#FFFFFF",text:"#0F2A3A",header:"#0A84C6"}],["4. Sunshine",{main:"#FFC21A",accent:"#0B1F5B",bg:"#FFFBEB",surf:"#FFFFFF",text:"#1B1500",header:"#FFC21A"}],["5. Orange",{main:"#F26A1B",accent:"#0B8F63",bg:"#FFF5EC",surf:"#FFFFFF",text:"#2A1608",header:"#F26A1B"}],["6. Teal",{main:"#0A9396",accent:"#FFB703",bg:"#EEFBFA",surf:"#FFFFFF",text:"#0A2B2C",header:"#0A9396"}]];
+const TONES=[["main","Main colour"],["accent","Accent (important buttons)"],["header","Top bar"],["bg","Background"],["surf","Cards"],["text","Text"]];
+const NAMES=["Kwacha Yield","YieldWise","Kwacha Grow","BondBox","Zed Yield","TBill Track"];
+const LOGOS=["K","savings","trending_up","account_balance","eco","shield","bolt"];
+const PURPOSE=[["logo","My logo"],["signin","Sign-in picture"],["banner","Home banner"],["ref","A look I like"],["other","Other"]];
 const RATES=["Colours","Layout","Size of text","Icons","Ease of use","Overall look"];
-const LAYOUTS=[["A. Header band + balance card","Coloured top band, a white card overlapping it with your total, then a grid of quick actions.",`<div class=b style="top:0;height:62px;background:#2F5BFF;border-radius:0 0 16px 16px"></div><div class="b w" style="top:42px;height:44px"></div><div class=b style="top:116px;left:8px;width:22px;height:22px;background:#E6EDFF"></div><div class=b style="top:116px;left:36px;width:22px;height:22px;background:#FFF1CC"></div><div class=b style="top:116px;left:64px;width:22px;height:22px;background:#DDF7EC"></div><div class=b style="top:150px;height:30px"></div>`],
-["B. Big number, then a list","A very large total at the top, then a plain list of holdings and dates. Clean, like a bank app.",`<div class=b style="top:30px;height:34px;background:#2F5BFF"></div><div class=b style="top:76px;height:22px"></div><div class=b style="top:104px;height:22px"></div><div class=b style="top:132px;height:22px"></div>`],
-["C. Swipe cards","Big cards you swipe sideways, with a feed under them.",`<div class=b style="top:10px;height:70px;width:80px;background:#2F5BFF"></div><div class=b style="top:10px;left:92px;height:70px;width:30px;background:#FFB400"></div><div class=b style="top:92px;height:30px"></div><div class=b style="top:130px;height:30px"></div>`],
-["D. Tiles dashboard","A grid of colourful tiles, each one a feature. Everything one tap away.",`<div class=b style="top:10px;height:26px;background:#2F5BFF"></div><div class=b style="top:46px;height:62px;width:50px;background:#FFB400"></div><div class=b style="top:46px;left:62px;height:62px;width:44px;background:#DDF7EC"></div><div class=b style="top:118px;height:62px;width:50px;background:#EFEAFF"></div><div class=b style="top:118px;left:62px;height:62px;width:44px;background:#FFE3E9"></div>`],
-["E. Minimal and quiet","Lots of white space, one number, one action.",`<div class=b style="top:50px;height:26px;width:70px;left:20px;background:#2F5BFF"></div><div class=b style="top:140px;height:34px;background:#FFB400;border-radius:17px"></div>`],
-["F. Dark and bold","Dark background, bright numbers. Looks premium, good at night.",`<div style="position:absolute;inset:0;background:#101A3D"></div><div class=b style="top:14px;height:50px;background:#2F5BFF"></div><div class=b style="top:76px;height:26px;background:#1d2a5c"></div><div class=b style="top:150px;height:26px;background:#FFB400"></div>`]];
-const WHY=["Easy to read","Looks modern","Familiar to me","Colourful","Simple / not crowded","Lots at a glance","Easy for beginners","Looks trustworthy"];
-const WHYNOT=["Too crowded","Too plain","Too childish","Hard to read","Colours too strong","Too dark","Looks old","Confusing"];
-const DIRS=[["A","Header band","Bright blue band, white balance card overlapping it, quick-action buttons.",["#2F5BFF","#FFB400","#7C3AED","#12805C","#F6F8FF"],"Blue, yellow, purple"],["B","Clean bank","Big total on white, plain lists, one strong green action colour. Calm and serious.",["#0B7A57","#D4A017","#181D1A","#DFE4DF","#FFFFFF"],"Emerald and gold"],["C","Swipe cards","Colourful cards you swipe sideways, round buttons, activity feed. Warm and energetic.",["#FF5A36","#C83212","#FFB400","#7C3AED","#FFF9F7"],"Coral, orange, yellow"],["D","Dark and bold","Dark navy screens with bright numbers and mint highlights.",["#101A3D","#2F5BFF","#2EE6A6","#FFD426","#F5F7FF"],"Navy, blue, mint, yellow"]];
-const DW=["Looks modern","Colours I like","Easy to read","Looks trustworthy","Friendly","Looks premium","Easy for beginners","Stands out"],DN=["Colours too strong","Too plain","Too dark","Too crowded","Hard to read","Too childish","Looks like a bank","Boring"];
-const S=JSON.parse(localStorage.kyq2||"{}"),imgs=[];let cur="A";const protos={};
-function save(){localStorage.kyq2=JSON.stringify(S);prog()}
-// ratings
+const ORIG={};
+const link=document.createElement("link");link.rel="stylesheet";link.href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=swap";document.head.appendChild(link);
+function save(){try{localStorage[KEY]=JSON.stringify(S)}catch(e){$("#msg").textContent="This device ran out of storage for images. Send what you have so far."}prog()}
 $("#rates").innerHTML=RATES.map((r,i)=>`<div class=rate><b>${r}</b><div class=row>${[1,2,3,4,5].map(n=>`<label class=chip><input type=radio name="rt${i}" data-k="Rating: ${r}" value="${n}">${n}</label>`).join("")}</div></div>`).join("");
-// palettes
-$("#pals").innerHTML=PALS.map(([n,c],i)=>`<button type=button class="pal" data-i="${i}">${c.map(x=>`<i style="background:${x}"></i>`).join("")}<span>${n}</span></button>`).join("");
-$$(".pal").forEach(b=>b.onclick=()=>{S.palette=PALS[b.dataset.i][0];$$(".pal").forEach(x=>x.classList.toggle("sel",x===b));save()});
-if(S.palette)$$(".pal").forEach(b=>b.classList.toggle("sel",PALS[b.dataset.i][0]==S.palette));
-$("#tones").innerHTML=TONES.map((t,i)=>`<div class=tone><b>${t}</b><input type=color id="tc${i}" value="${(S.tones||{})[t]||"#ffffff"}"><input type=text placeholder="name or #code" id="tn${i}" value="${(S.toneNames||{})[t]||""}"></div>`).join("");
-TONES.forEach((t,i)=>{$("#tc"+i).onchange=e=>{(S.tones=S.tones||{})[t]=e.target.value;S.tonesTouched=1;save()};$("#tn"+i).oninput=e=>{(S.toneNames=S.toneNames||{})[t]=e.target.value;save()}});
-// directions
-$("#dtabs").innerHTML=DIRS.map(d=>`<button type=button data-d="${d[0]}">Design ${d[0]}</button>`).join("");
-$("#dcards").innerHTML=DIRS.map(([k,t,d,c,n])=>`<div class="dcard" id="dc${k}"><h3 style="margin:0">Design ${k}: ${t}</h3><div class="pals">${c.map(x=>`<i style="background:${x}"></i>`).join("")} <span class=desc>${n}</span></div><p class=desc>${d}</p>
-<label class=chip style="margin-top:8px!important"><input type=radio name=fav data-fav="${k}"> This is my favourite</label>
-<fieldset class=why><legend>What do you like?</legend><div class=row>${DW.map(w=>`<label class=chip><input type=checkbox data-dyes="${k}" value="${w}"> ${w}</label>`).join("")}</div></fieldset>
-<fieldset class=why><legend>What don't you like?</legend><div class=row>${DN.map(w=>`<label class=chip><input type=checkbox data-dno="${k}" value="${w}"> ${w}</label>`).join("")}</div></fieldset>
-<label>Your own words</label><input type=text data-dnote="${k}"></div>`).join("");
-function show(k){cur=k;$$("#dtabs button").forEach(b=>b.classList.toggle("on",b.dataset.d===k));$$(".dcard").forEach(c=>c.classList.toggle("on",c.id==="dc"+k));$("#phone").innerHTML="";protos[k]=KYProto.mount($("#phone"),k)}
-$$("#dtabs button").forEach(b=>b.onclick=()=>show(b.dataset.d));$("#restart").onclick=()=>protos[cur]&&protos[cur].restart();
-// layouts
-$("#layouts").innerHTML=LAYOUTS.map(([t,d,w],i)=>`<div class=opt id="o${i}"><div class=wire><div class=ph>${w}</div><div><h3>${t}</h3><p class=desc>${d}</p><label class=chip><input type=checkbox data-lay="${i}"> I like this one</label></div></div>
-<fieldset class=why><legend>What do you like about it?</legend><div class=row>${WHY.map(w=>`<label class=chip><input type=checkbox data-yes="${i}" value="${w}"> ${w}</label>`).join("")}</div></fieldset>
-<fieldset class=why><legend>What don't you like?</legend><div class=row>${WHYNOT.map(w=>`<label class=chip><input type=checkbox data-no="${i}" value="${w}"> ${w}</label>`).join("")}</div></fieldset>
-<label>Your own words</label><input type=text data-note="${i}"></div>`).join("");
-// collect
-function rec(){S.f={};$$("[data-k]").forEach(e=>{const k=e.dataset.k;if(e.type=="checkbox"){if(e.checked)(S.f[k]=S.f[k]||[]).push(e.value)}else if(e.type=="radio"){if(e.checked)S.f[k]=e.value}else if(e.value)S.f[k]=e.value});
- S.lay={};LAYOUTS.forEach((l,i)=>{const liked=$(`[data-lay="${i}"]`).checked,y=$$(`[data-yes="${i}"]:checked`).map(x=>x.value),n=$$(`[data-no="${i}"]:checked`).map(x=>x.value),note=$(`[data-note="${i}"]`).value;if(liked||y.length||n.length||note)S.lay[l[0]]={liked,y,n,note}});
- S.dirs={};DIRS.forEach(([k])=>{const fav=$(`[data-fav="${k}"]`).checked,y=$$(`[data-dyes="${k}"]:checked`).map(x=>x.value),n=$$(`[data-dno="${k}"]:checked`).map(x=>x.value),note=$(`[data-dnote="${k}"]`).value;if(fav||y.length||n.length||note)S.dirs[k]={fav,y,n,note}});
- $$("#dtabs button").forEach(b=>b.classList.toggle("fav",!!(S.dirs[b.dataset.d]||{}).fav));
- S.shots=imgs.map(x=>x.note.value);save()}
-document.addEventListener("input",rec);document.addEventListener("change",rec);
-function restore(){const f=S.f||{};$$("[data-k]").forEach(e=>{const v=f[e.dataset.k];if(v==null)return;if(e.type=="checkbox")e.checked=v.includes(e.value);else if(e.type=="radio")e.checked=v==e.value;else e.value=v});
- Object.entries(S.lay||{}).forEach(([t,v])=>{const i=LAYOUTS.findIndex(l=>l[0]==t);if(i<0)return;$(`[data-lay="${i}"]`).checked=v.liked;$("#o"+i).classList.toggle("sel",v.liked);v.y.forEach(w=>{const e=$(`[data-yes="${i}"][value="${w}"]`);if(e)e.checked=true});v.n.forEach(w=>{const e=$(`[data-no="${i}"][value="${w}"]`);if(e)e.checked=true});$(`[data-note="${i}"]`).value=v.note||""});
- Object.entries(S.dirs||{}).forEach(([k,v])=>{$(`[data-fav="${k}"]`).checked=v.fav;v.y.forEach(w=>{const e=$(`[data-dyes="${k}"][value="${w}"]`);if(e)e.checked=true});v.n.forEach(w=>{const e=$(`[data-dno="${k}"][value="${w}"]`);if(e)e.checked=true});$(`[data-dnote="${k}"]`).value=v.note||""})}
-restore();$$("[data-lay]").forEach(c=>c.onchange=()=>{$("#o"+c.dataset.lay).classList.toggle("sel",c.checked);rec()});
-show("A");rec();
-$("#files").onchange=e=>{[...e.target.files].forEach(f=>{const url=URL.createObjectURL(f),d=document.createElement("div");d.className="th";d.innerHTML=`<img src="${url}"><button type=button aria-label=Remove>×</button><input type=text placeholder="What do you like here?">`;const o={file:f,note:d.querySelector("input")};imgs.push(o);d.querySelector("button").onclick=()=>{imgs.splice(imgs.indexOf(o),1);d.remove();rec()};o.note.oninput=rec;$("#thumbs").append(d)});e.target.value="";rec()};
-function summary(){rec();const L=["KWACHA YIELD DESIGN QUESTIONNAIRE (Esther)"],f=S.f||{};Object.entries(f).forEach(([k,v])=>L.push(`${k}: ${Array.isArray(v)?v.join(", "):v}`));
- L.push("","DESIGN FAVOURITES");Object.entries(S.dirs||{}).forEach(([k,v])=>L.push(`Design ${k}: ${v.fav?"FAVOURITE":"-"}`+(v.y.length?` | likes: ${v.y.join(", ")}`:"")+(v.n.length?` | dislikes: ${v.n.join(", ")}`:"")+(v.note?` | "${v.note}"`:"")));
- if(S.palette)L.push("","Ready palette chosen: "+S.palette);
- const tn=TONES.map(t=>{const c=S.tonesTouched&&(S.tones||{})[t],n=(S.toneNames||{})[t];return(c||n)?`  ${t}: ${n||""} ${c&&c!="#ffffff"?c:""}`:null}).filter(Boolean);if(tn.length)L.push("My colour tones:",...tn);
- L.push("","HOME LAYOUT SKETCHES");Object.entries(S.lay||{}).forEach(([t,v])=>L.push(`${t}: ${v.liked?"LIKE":"-"}`+(v.y.length?` | likes: ${v.y.join(", ")}`:"")+(v.n.length?` | dislikes: ${v.n.join(", ")}`:"")+(v.note?` | "${v.note}"`:"")));
- if(imgs.length){L.push("","SCREENSHOTS ("+imgs.length+" attached)");imgs.forEach((x,i)=>L.push(`${i+1}. ${x.file.name}: ${x.note.value||"(no note)"}`))}return L.join("\n")}
-$("#copy").onclick=async()=>{const t=summary();try{await navigator.clipboard.writeText(t);$("#msg").innerHTML='<span class=ok>Copied.</span> Paste it into a message and send it with your screenshots.'}catch(e){prompt("Copy this:",t)}};
-$("#send").onclick=async()=>{const t=summary(),files=imgs.map(x=>x.file);
- try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({title:"Kwacha Yield design questionnaire",text:t,files});$("#msg").innerHTML='<span class=ok>Thank you!</span>';return}
- if(navigator.share){await navigator.share({title:"Kwacha Yield design questionnaire",text:t});$("#msg").innerHTML='<span class=ok>Thank you!</span> Please also send your screenshots in the same chat.';return}}catch(e){if(e.name=="AbortError")return}
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download="kwacha-yield-answers.txt";a.click();$("#msg").innerHTML="Your answers were saved as a file. Please send that file and your screenshots to us."};
-function prog(){const f=S.f||{};let n=0;[(f["Shown on"]||[]).length,f["Rating: Overall look"],f["Biggest problem"],Object.values(S.dirs||{}).some(v=>v.fav),S.palette||f["Colour names"]||S.tonesTouched,f.Mode,Object.keys(S.lay||{}).length,f.Icons,f.Corners,f["Words tone"]].forEach(x=>{if(x)n++});const p=Math.round(n/10*100);$("#pb").style.width=p+"%";$("#pt").textContent=p+"%"}
+$("#bestscr").innerHTML=SCR.map(s=>`<label class=chip><input type=checkbox data-k="Best screens" value="${s[1]}"> ${s[1]}</label>`).join("");
+// screens
+function pick(id){return S.pick[id]=S.pick[id]||{choice:"",n:[],y:[],note:""}}
+function drawScreens(){$("#screens").innerHTML=SCR.map(([id,name])=>{const p=pick(id);return `${GROUPS[id]?`<h2 style="margin:22px 0 0;font-size:19px;color:var(--p)">${GROUPS[id]}</h2>`:""}<div class=scr id="s_${id}"><h3>${name}</h3><p class=desc>${p.choice?"You chose: "+(p.choice==="current"?"the current app screen":p.choice==="other"?"something else":"design "+p.choice):"Swipe and tap the one you like"}</p>
+<div class=strip>
+<button type=button class="opt2 cur ${p.choice==="current"?"sel":""}" data-s="${id}" data-c="current"><img src="screens/current_${id}.jpg" alt="Current ${name}" onerror="this.closest('.opt2').remove()"><b>Current app</b><span>How it is today</span></button>
+${DIRS.map(d=>`<button type=button class="opt2 ${p.choice===d[0]?"sel":""}" data-s="${id}" data-c="${d[0]}"><img src="screens/${id}_${d[0]}.jpg" alt="${name}, ${d[1]}" loading=lazy><b>${d[1]}</b><span>${d[2]}</span><span class=zb data-z="screens/${id}_${d[0]}.jpg">Enlarge</span></button>`).join("")}
+<button type=button class="opt2 ${p.choice==="other"?"sel":""}" data-s="${id}" data-c="other" style="display:grid;place-items:center;min-height:200px"><b>None of these</b><span>I will describe what I want below</span></button></div>
+<fieldset class=why><legend>What do you dislike on this screen?</legend><div class=row>${REASONS.map(w=>`<label class=chip><input type=checkbox data-n="${id}" value="${w}" ${p.n.includes(w)?"checked":""}> ${w}</label>`).join("")}</div></fieldset>
+<fieldset class=why><legend>What do you like?</legend><div class=row>${LIKES.map(w=>`<label class=chip><input type=checkbox data-y="${id}" value="${w}" ${p.y.includes(w)?"checked":""}> ${w}</label>`).join("")}</div></fieldset>
+<label>What should we move, add, remove or change on this screen?</label><textarea data-note="${id}">${p.note||""}</textarea></div>`}).join("");
+ $$(".opt2").forEach(b=>b.onclick=e=>{const z=e.target.closest("[data-z]");if(z){$("#zoom img").src=z.dataset.z;$("#zoom").classList.add("on");return}pick(b.dataset.s).choice=b.dataset.c;save();const keep=window.scrollY,st=$("#s_"+b.dataset.s+" .strip").scrollLeft;drawScreens();$("#s_"+b.dataset.s+" .strip").scrollLeft=st;window.scrollTo(0,keep)});
+ $$("[data-n]").forEach(c=>c.onchange=()=>{pick(c.dataset.n).n=$$(`[data-n="${c.dataset.n}"]:checked`).map(x=>x.value);save()});
+ $$("[data-y]").forEach(c=>c.onchange=()=>{pick(c.dataset.y).y=$$(`[data-y="${c.dataset.y}"]:checked`).map(x=>x.value);save()});
+ $$("[data-note]").forEach(t=>t.oninput=()=>{pick(t.dataset.note).note=t.value;save()})}
+$("#zoom").onclick=e=>e.currentTarget.classList.remove("on");
+$("#same").onclick=()=>{const c=prompt("Which design for every screen? Type A, B, C or D");if(c&&"ABCD".includes(c.toUpperCase())&&c.length===1){SCR.forEach(s=>pick(s[0]).choice=c.toUpperCase());save();drawScreens()}};
+// colours
+$("#pals").innerHTML=PALS.map(([n,c],i)=>`<button type=button class="pal" data-i="${i}"><img src="screens/colour_${i+1}.jpg" alt="${n}"><span>${n}</span></button>`).join("");
+$("#tones").innerHTML=TONES.map(([k,t])=>`<div class=tone><b>${t}</b><input type=color id="tc_${k}" value="#ffffff"><input type=text id="tt_${k}" placeholder="#hex" maxlength=7></div>`).join("");
+const lum=h=>{h=h.replace("#","");const c=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]},on=h=>lum(h)>.35?"#101A3D":"#fff";
+function cols(){const c=S.col;TONES.forEach(([k])=>{$("#tc_"+k).value=c[k]||"#ffffff";$("#tt_"+k).value=c[k]||""});$$(".pal").forEach(b=>b.classList.toggle("sel",S.palName===PALS[b.dataset.i][0]));
+ const m=$("#mini"),bg=c.bg||"#F3F6FF",tx=c.text||"#101A3D",mn=c.main||"#2F5BFF",ac=c.accent||"#FFB400",hd=c.header||mn,sf=c.surf||"#fff";m.style.background=bg;m.style.color=tx;$("#mt").style.cssText=`background:${hd};color:${on(hd)}`;$("#mc").style.background=sf;$("#m1").style.cssText=`background:${mn};color:${on(mn)}`;$("#m2").style.cssText=`background:${ac};color:${on(ac)}`;$("#mt").textContent=S.name}
+$$(".pal").forEach(b=>b.onclick=()=>{S.col=Object.assign({},PALS[b.dataset.i][1]);S.palName=PALS[b.dataset.i][0];cols();save()});
+TONES.forEach(([k])=>{const set=v=>{v=v.startsWith("#")?v:"#"+v;if(/^#[0-9a-f]{6}$/i.test(v)){S.col[k]=v;S.palName="Custom";cols();save()}};$("#tc_"+k).oninput=e=>set(e.target.value);$("#tt_"+k).onchange=e=>set(e.target.value)});
+$("#resetCol").onclick=()=>{S.col={};S.palName=null;cols();save()};
+// brand
+function logoHtml(){const up=S.imgs.find(i=>i.purpose==="logo");const t=S.logo.id==="upload"&&up?`<img src="${up.data}" style="width:100%;height:100%;object-fit:cover" alt="">`:S.logo.id==="K"?"K":`<span class=mi>${S.logo.id}</span>`;return `<span style="width:42px;height:42px;border-radius:12px;background:#2F5BFF;color:#fff;display:inline-grid;place-items:center;overflow:hidden;font:700 22px Roboto">${t}</span> <span>${S.name}</span>`}
+function brand(){$("#lp").innerHTML=logoHtml();$("#mt").textContent=S.name}
+$("#aname").value=S.name;$("#aname").oninput=e=>{S.name=e.target.value||"Kwacha Yield";brand();save()};
+$("#names").innerHTML=NAMES.map(n=>`<button type=button>${n}</button>`).join("");$$("#names button").forEach(b=>b.onclick=()=>{S.name=b.textContent;$("#aname").value=b.textContent;brand();save()});
+function lgs(){const up=S.imgs.find(i=>i.purpose==="logo");$("#lgs").innerHTML=LOGOS.map(id=>`<button type=button class="lg ${S.logo.id===id?"on":""}" data-l="${id}" aria-label="Logo ${id}">${id==="K"?"K":`<span class=mi>${id}</span>`}</button>`).join("")+(up?`<button type=button class="lg ${S.logo.id==="upload"?"on":""}" data-l="upload" aria-label="My logo"><img src="${up.data}" alt=""></button>`:"");$$(".lg").forEach(b=>b.onclick=()=>{S.logo.id=b.dataset.l;lgs();brand();save()})}
+$("#logoUp").onchange=async e=>{const f=e.target.files[0];if(!f)return;await addImg(f,"logo");S.logo.id="upload";lgs();brand();save();e.target.value=""};
+// images
+function shrink(file,max,png){return new Promise(r=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);r(png?c.toDataURL("image/png"):c.toDataURL("image/jpeg",.72))};i.onerror=()=>r(null);i.src=u})}
+async function addImg(file,purpose){const id="i"+Date.now()+Math.random().toString(36).slice(2,6),data=await shrink(file,purpose==="logo"?256:720,purpose==="logo");if(!data)return;if(purpose==="logo")S.imgs=S.imgs.filter(i=>i.purpose!=="logo");ORIG[id]=file;S.imgs.push({id,name:file.name,purpose,note:"",data});ups()}
+function ups(){$("#ups").innerHTML=S.imgs.map(i=>`<div class=up data-id="${i.id}"><img src="${i.data}" alt=""><div class=f><select data-p>${PURPOSE.map(p=>`<option value="${p[0]}" ${p[0]===i.purpose?"selected":""}>${p[1]}</option>`).join("")}</select><input type=text data-n2 placeholder="What do you like about it / how should we use it?" value="${(i.note||"").replace(/"/g,"&quot;")}"><button type=button class=x data-x>Remove</button></div></div>`).join("");
+ $$(".up").forEach(d=>{const i=S.imgs.find(x=>x.id===d.dataset.id);d.querySelector("[data-p]").onchange=e=>{i.purpose=e.target.value;if(i.purpose==="logo"){S.imgs.forEach(o=>{if(o!==i&&o.purpose==="logo")o.purpose="other"});S.logo.id="upload"}ups();lgs();brand();save()};d.querySelector("[data-n2]").oninput=e=>{i.note=e.target.value;save()};d.querySelector("[data-x]").onclick=()=>{S.imgs=S.imgs.filter(x=>x!==i);if(!S.imgs.some(x=>x.purpose==="logo")&&S.logo.id==="upload")S.logo.id="K";ups();lgs();brand();save()}})}
+$("#files").onchange=async e=>{for(const f of e.target.files)await addImg(f,"ref");e.target.value="";lgs();save()};
+// form fields
+function rec(){S.f={};$$("[data-k]").forEach(e=>{const k=e.dataset.k;if(e.type=="checkbox"){if(e.checked)(S.f[k]=S.f[k]||[]).push(e.value)}else if(e.type=="radio"){if(e.checked)S.f[k]=e.value}else if(e.value)S.f[k]=e.value});save()}
+document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.k)rec()});document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.k)rec()});
+function restore(){const f=S.f||{};$$("[data-k]").forEach(e=>{const v=f[e.dataset.k];if(v==null)return;if(e.type=="checkbox")e.checked=v.includes(e.value);else if(e.type=="radio")e.checked=v==e.value;else e.value=v})}
+restore();drawScreens();cols();lgs();ups();brand();
+function summary(){const L=["VECTOR ZERO · KWACHA YIELD DESIGN QUESTIONNAIRE"];Object.entries(S.f).forEach(([k,v])=>L.push(`${k}: ${Array.isArray(v)?v.join(", "):v}`));
+ L.push("","APP NAME: "+S.name,"LOGO: "+(S.logo.id==="upload"?"own upload":S.logo.id==="K"?"K monogram":"icon "+S.logo.id));
+ const cs=Object.entries(S.col);L.push("","COLOURS"+(S.palName?" ("+S.palName+")":""),cs.length?cs.map(([k,v])=>`  ${TONES.find(t=>t[0]===k)[1]}: ${v}`).join("\n"):"  (not chosen)");
+ L.push("","SCREENS");SCR.forEach(([id,n])=>{const p=S.pick[id]||{choice:"",n:[],y:[],note:""};L.push(`${n}: ${p.choice?(p.choice==="current"?"keep current":p.choice==="other"?"something else":"design "+p.choice):"no choice"}`+(p.n.length?` | dislikes: ${p.n.join(", ")}`:"")+(p.y.length?` | likes: ${p.y.join(", ")}`:"")+(p.note?` | "${p.note}"`:""))});
+ if(S.imgs.length){L.push("","IMAGES ("+S.imgs.length+" attached)");S.imgs.forEach((x,i)=>L.push(`${i+1}. ${x.name} [${PURPOSE.find(p=>p[0]===x.purpose)[1]}]: ${x.note||"(no note)"}`))}return L.join("\n")}
+$("#copy").onclick=async()=>{const t=summary();try{await navigator.clipboard.writeText(t);$("#msg").innerHTML='<span class=ok>Copied.</span> Paste it into a message and send it with your images.'}catch(e){prompt("Copy this:",t)}};
+$("#send").onclick=async()=>{const t=summary(),files=[];for(const i of S.imgs){try{const b=ORIG[i.id]||await (await fetch(i.data)).blob();files.push(new File([b],i.name||i.id+".jpg",{type:b.type||"image/jpeg"}))}catch(e){}}
+ try{if(files.length&&navigator.canShare&&navigator.canShare({files})){await navigator.share({title:"Kwacha Yield design questionnaire",text:t,files});$("#msg").innerHTML='<span class=ok>Thank you!</span>';return}
+ if(navigator.share){await navigator.share({title:"Kwacha Yield design questionnaire",text:t});$("#msg").innerHTML='<span class=ok>Thank you!</span>'+(files.length?" Please also send your images in the same chat.":"");return}}catch(e){if(e.name=="AbortError")return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download="kwacha-yield-answers.txt";a.click();$("#msg").innerHTML="Your answers were saved as a file. Please send it with your images."};
+function prog(){const f=S.f||{};let n=0;[(f["Shown on"]||[]).length,f["Rating: Overall look"],f["Biggest problem"],Object.values(S.pick).filter(p=>p.choice).length>=3,Object.keys(S.col).length||f.Brightness,S.name!=="Kwacha Yield"||S.logo.id!=="K",Object.values(S.pick).some(p=>p.n.length||p.note),S.imgs.length,f.Icons||f.Corners,f["Words tone"]].forEach(x=>{if(x)n++});const p=Math.round(n/10*100);$("#pb").style.width=p+"%";$("#pt").textContent=p+"%"}
 prog();
 </script></body></html>
