@@ -91,6 +91,10 @@ header{background:#0B1E33!important}header h1{margin-top:6px}header p{color:#CFE
 #vw .vb{display:flex;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));flex:none}
 #vw .vb button{min-height:52px;border-radius:14px;border:0;font:700 16px Roboto,Arial;color:#fff}#vw .vc{flex:1;background:#2F5BFF}#vw .vc.sel{background:#0B7A57}#vw .vs{width:52px;background:#ffffff26}
 #vw .vd{display:flex;gap:6px;justify-content:center;padding:4px 0 2px;flex:none}#vw .vd i{width:8px;height:8px;border-radius:50%;background:#ffffff55}#vw .vd i.on{background:#0ECFCF}
+
+.vcw{position:sticky;top:0;z-index:6;background:#fff;padding:8px 0 6px;margin:6px 0 0;border-bottom:1px solid var(--line)}.vcw b{font-size:13px;display:block;margin-bottom:6px}
+.vcr,#vcs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.vcr button,#vcs button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font:600 13px Roboto,Arial;color:var(--ink)}.vcr button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#vcs{padding:4px 12px;flex:none}#vcs button{background:#ffffff26;color:#fff;border-color:#ffffff40;min-height:38px}#vcs button.on{background:#0ECFCF;color:#0B1E33;border-color:#0ECFCF}
 </style></head><body>
 <header><img class="vzl" src="brand/vz-lockup.png" alt="Vector Zero"><div class="vzs">A student-led tech studio · Lusaka, Zambia</div><h1>Design your app</h1><p>About 15 minutes. Your answers save on this device as you go, so you can leave and come back.</p></header>
 <main class="wide">
@@ -116,7 +120,7 @@ header{background:#0B1E33!important}header h1{margin-top:6px}header p{color:#CFE
 
 <section><h2>3. Choose the look of every screen</h2><p class="hint">All 24 screens of the app are here, grouped, each shown finished in four designs. (Two internal screens, the demo console and the set-up error page, are for us only and are not part of the look.) <b>Swipe sideways</b> to see them all, <b>tap one to choose it</b>, and tap "Enlarge" to see it bigger. Then tell us what you dislike. You can choose a different design for each screen.</p>
 <button type="button" class="alt" id="same">Choose the same design for every screen</button>
-<div id="screens"></div></section>
+<div class="vcw"><b>Show every screen in this colour:</b><div class="vcr" id="vcr"></div></div><div id="screens"></div></section>
 
 <section><h2>4. Colours</h2><p class="hint">We want the app bright and lively. Choose how bright, then one of the six colour options, then change any colour you like.</p>
 <label>How bright should it be?</label>
@@ -152,10 +156,10 @@ header{background:#0B1E33!important}header h1{margin-top:6px}header p{color:#CFE
 <label>Anything else</label><textarea data-k="Other"></textarea></section>
 
 
-<section><h2>9. Send it to us</h2><p class="hint">Your phone will offer WhatsApp, email and so on, with your answers and images attached.</p>
-<button class="main" id="send">Send my answers</button><button class="alt" id="copy">Copy my answers as text</button><p id="msg" class="hint"></p></section>
+<section><h2>9. Send it to us</h2><p class="hint">One tap sends everything, including your images, straight to us. Nothing to copy or attach.</p>
+<button class="main" id="send">Send my answers</button><p id="msg" class="hint"></p></section>
 </main><footer><img class="fmark" src="brand/vz-mark.png" alt="Vector Zero">Prepared by <b>Vector Zero</b>, Lusaka. From zero to built. Kwacha Yield is a university final-year project: all data shown is simulated.</footer>
-<div id="vw" role="dialog" aria-modal="true" aria-label="Screen viewer"><div class="vt"><b id="vtt"></b><button type="button" class="vx" id="vcl" aria-label="Close">✕</button></div><div class="vi" id="vi"><button type="button" class="vn l" id="vpr" aria-label="Previous design">‹</button><img id="vimg" alt=""><button type="button" class="vn r" id="vnx" aria-label="Next design">›</button></div><div class="vd" id="vdots"></div><div class="vb"><button type="button" class="vc" id="vch">Choose this design</button></div></div><div class="bar"><div><i id="pb"></i></div><span id="pt">0%</span></div>
+<div id="vw" role="dialog" aria-modal="true" aria-label="Screen viewer"><div class="vt"><b id="vtt"></b><button type="button" class="vx" id="vcl" aria-label="Close">✕</button></div><div class="vi" id="vi"><button type="button" class="vn l" id="vpr" aria-label="Previous design">‹</button><img id="vimg" alt=""><button type="button" class="vn r" id="vnx" aria-label="Next design">›</button></div><div id="vcs"></div><div class="vd" id="vdots"></div><div class="vb"><button type="button" class="vc" id="vch">Choose this design</button></div></div><div class="bar"><div><i id="pb"></i></div><span id="pt">0%</span></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const KEY="kyq4";let S={};try{S=JSON.parse(localStorage[KEY]||"{}")}catch(e){}
@@ -172,16 +176,21 @@ const LOGOS=["K","savings","trending_up","account_balance","eco","shield","bolt"
 const PURPOSE=[["logo","My logo"],["signin","Sign-in picture"],["banner","Home banner"],["ref","A look I like"],["other","Other"]];
 const RATES=["Colours","Layout","Size of text","Icons","Ease of use","Overall look"];
 const ORIG={};
+const SLUG=["","emerald","magenta","ocean","sunshine","orange","teal"],CNAME=["Original","Emerald","Hot magenta","Ocean sky","Sunshine","Orange","Teal"];
+S.viewCol=S.viewCol||0;
+const thumb=(id,d)=>S.viewCol?`screens/c/${SLUG[S.viewCol]}/${id}_${d}.jpg`:`screens/${id}_${d}.jpg`;
+const fullp=(id,d)=>S.viewCol?`screens/c/${SLUG[S.viewCol]}/${id}_${d}.jpg`:`screens/full/${id}_${d}.jpg`;
 const link=document.createElement("link");link.rel="stylesheet";link.href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=swap";document.head.appendChild(link);
 function save(){try{localStorage[KEY]=JSON.stringify(S)}catch(e){$("#msg").textContent="This device ran out of storage for images. Send what you have so far."}prog()}
 $("#rates").innerHTML=RATES.map((r,i)=>`<div class=rate><b>${r}</b><div class=row>${[1,2,3,4,5].map(n=>`<label class=chip><input type=radio name="rt${i}" data-k="Rating: ${r}" value="${n}">${n}</label>`).join("")}</div></div>`).join("");
 $("#bestscr").innerHTML=SCR.map(s=>`<label class=chip><input type=checkbox data-k="Best screens" value="${s[1]}"> ${s[1]}</label>`).join("");
 // screens
 function pick(id){return S.pick[id]=S.pick[id]||{choice:"",n:[],y:[],note:""}}
+function vchips(){$("#vcr").innerHTML=CNAME.map((n,i)=>`<button type=button class="${i===S.viewCol?"on":""}" data-vc="${i}">${n}</button>`).join("");$$("#vcr button").forEach(b=>b.onclick=()=>{S.viewCol=+b.dataset.vc;save();vchips();$$("img[data-v]").forEach(im=>{const[id,c]=im.dataset.v.split("|");if(c!=="current")im.src=thumb(id,c)})})}
 function drawScreens(){$("#screens").innerHTML=SCR.map(([id,name])=>{const p=pick(id);return `${GROUPS[id]?`<h2 style="margin:22px 0 0;font-size:19px;color:var(--p)">${GROUPS[id]}</h2>`:""}<div class=scr id="s_${id}"><h3>${name}</h3><p class=desc>${p.choice?"You chose: "+(p.choice==="current"?"the current app screen":p.choice==="other"?"something else":"design "+p.choice):"Swipe sideways. Tap a picture to see it full screen."}</p>
 <div class=strip>
 <div class="opt2 cur ${p.choice==="current"?"sel":""}" data-s="${id}" data-c="current"><img src="screens/current_${id}.jpg" alt="Current ${name}" data-v="${id}|current" onerror="this.closest('.opt2').remove()"><b>Current app</b><span>How it is today</span><span class=pickb data-pick>${p.choice==="current"?"Chosen ✓":"Choose this one"}</span></div>
-${DIRS.map(d=>`<div class="opt2 ${p.choice===d[0]?"sel":""}" data-s="${id}" data-c="${d[0]}"><img src="screens/${id}_${d[0]}.jpg" alt="${name}, ${d[1]}" loading=lazy data-v="${id}|${d[0]}"><b>${d[1]}</b><span>${d[2]}</span><span class=pickb data-pick>${p.choice===d[0]?"Chosen ✓":"Choose this design"}</span></div>`).join("")}
+${DIRS.map(d=>`<div class="opt2 ${p.choice===d[0]?"sel":""}" data-s="${id}" data-c="${d[0]}"><img src="${thumb(id,d[0])}" alt="${name}, ${d[1]}" loading=lazy data-v="${id}|${d[0]}"><b>${d[1]}</b><span>${d[2]}</span><span class=pickb data-pick>${p.choice===d[0]?"Chosen ✓":"Choose this design"}</span></div>`).join("")}
 <div class="opt2 ${p.choice==="other"?"sel":""}" data-s="${id}" data-c="other" style="display:grid;place-items:center;min-height:200px"><b>None of these</b><span>I will describe what I want below</span><span class=pickb data-pick>${p.choice==="other"?"Chosen ✓":"Choose this"}</span></div></div>
 <fieldset class=why><legend>What do you dislike on this screen?</legend><div class=row>${REASONS.map(w=>`<label class=chip><input type=checkbox data-n="${id}" value="${w}" ${p.n.includes(w)?"checked":""}> ${w}</label>`).join("")}</div></fieldset>
 <fieldset class=why><legend>What do you like?</legend><div class=row>${LIKES.map(w=>`<label class=chip><input type=checkbox data-y="${id}" value="${w}" ${p.y.includes(w)?"checked":""}> ${w}</label>`).join("")}</div></fieldset>
@@ -193,9 +202,9 @@ ${DIRS.map(d=>`<div class="opt2 ${p.choice===d[0]?"sel":""}" data-s="${id}" data
 let V={e:[],i:0};
 function openE(entries,i){V={e:entries,i};$("#vw").classList.add("on");document.body.style.overflow="hidden";history.pushState({v:1},"");showV()}
 function openV(id,c){const list=[...document.querySelectorAll("#s_"+id+" img[data-v]")].map(i=>i.dataset.v.split("|")[1]);const nm=SCR.find(x=>x[0]===id)[1];
- const e=list.map(c=>{const d=DIRS.find(x=>x[0]===c);return{src:c==="current"?`screens/current_${id}.jpg`:`screens/full/${id}_${c}.jpg`,fb:`screens/${id}_${c}.jpg`,title:nm,sub:c==="current"?"Current app":d[1],on:()=>pick(id).choice===c,toggle:()=>{const p=pick(id);p.choice=p.choice===c?"":c;save()},label:"design"}});openE(e,Math.max(0,list.indexOf(c)))}
-function openC(i){const e=PALS.map(([n,c],k)=>({src:`screens/full/colour_${k+1}.jpg`,fb:`screens/colour_${k+1}.jpg`,title:"Colour option",sub:n,on:()=>S.palName===n,toggle:()=>{if(S.palName===n){S.col={};S.palName=null}else{S.col=Object.assign({},c);S.palName=n}cols();save()},label:"colour"}));openE(e,i)}
-function showV(){const x=V.e[V.i];$("#vtt").innerHTML=x.title+"<span>"+x.sub+"  ·  "+(V.i+1)+" of "+V.e.length+"</span>";const im=$("#vimg");im.onerror=()=>{im.onerror=null;im.src=x.fb};im.src=x.src;const sel=x.on();$("#vch").textContent=sel?"Chosen ✓ (tap to undo)":"Choose this "+x.label;$("#vch").classList.toggle("sel",sel);$("#vdots").innerHTML=V.e.map((_,i)=>`<i class="${i==V.i?"on":""}"></i>`).join("");$("#vpr").style.display=V.i>0?"block":"none";$("#vnx").style.display=V.i<V.e.length-1?"block":"none"}
+ const e=list.map(c=>{const d=DIRS.find(x=>x[0]===c);return{src:()=>c==="current"?`screens/current_${id}.jpg`:fullp(id,c),fb:()=>`screens/${id}_${c}.jpg`,title:nm,sub:c==="current"?"Current app":d[1],on:()=>pick(id).choice===c,toggle:()=>{const p=pick(id);p.choice=p.choice===c?"":c;save()},label:"design"}});openE(e,Math.max(0,list.indexOf(c)))}
+function openC(i){const e=PALS.map(([n,c],k)=>({src:()=>`screens/full/colour_${k+1}.jpg`,fb:()=>`screens/colour_${k+1}.jpg`,title:"Colour option",sub:n,on:()=>S.palName===n,toggle:()=>{if(S.palName===n){S.col={};S.palName=null}else{S.col=Object.assign({},c);S.palName=n}cols();save()},label:"colour"}));openE(e,i)}
+function showV(){const x=V.e[V.i];$("#vtt").innerHTML=x.title+"<span>"+x.sub+"  ·  "+(V.i+1)+" of "+V.e.length+"</span>";const im=$("#vimg");im.onerror=()=>{im.onerror=null;im.src=x.fb()};im.src=x.src();$("#vcs").style.display=x.label==="design"?"flex":"none";$("#vcs").innerHTML=CNAME.map((n,i)=>`<button type=button class="${i===S.viewCol?"on":""}" data-vc="${i}">${n}</button>`).join("");$$("#vcs button").forEach(b=>b.onclick=()=>{S.viewCol=+b.dataset.vc;save();showV();vchips()});const sel=x.on();$("#vch").textContent=sel?"Chosen ✓ (tap to undo)":"Choose this "+x.label;$("#vch").classList.toggle("sel",sel);$("#vdots").innerHTML=V.e.map((_,i)=>`<i class="${i==V.i?"on":""}"></i>`).join("");$("#vpr").style.display=V.i>0?"block":"none";$("#vnx").style.display=V.i<V.e.length-1?"block":"none"}
 function closeV(back){if(!$("#vw").classList.contains("on"))return;$("#vw").classList.remove("on");document.body.style.overflow="";if(back&&history.state&&history.state.v)history.back();const y=window.scrollY;drawScreens();cols();window.scrollTo(0,y)}
 $("#vcl").onclick=()=>closeV(true);window.addEventListener("popstate",()=>closeV(false));
 $("#vnx").onclick=()=>{if(V.i<V.e.length-1){V.i++;showV()}};$("#vpr").onclick=()=>{if(V.i>0){V.i--;showV()}};
@@ -229,17 +238,27 @@ $("#files").onchange=async e=>{for(const f of e.target.files)await addImg(f,"ref
 function rec(){S.f={};$$("[data-k]").forEach(e=>{const k=e.dataset.k;if(e.type=="checkbox"){if(e.checked)(S.f[k]=S.f[k]||[]).push(e.value)}else if(e.type=="radio"){if(e.checked)S.f[k]=e.value}else if(e.value)S.f[k]=e.value});save()}
 document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.k)rec()});document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.k)rec()});
 function restore(){const f=S.f||{};$$("[data-k]").forEach(e=>{const v=f[e.dataset.k];if(v==null)return;if(e.type=="checkbox")e.checked=v.includes(e.value);else if(e.type=="radio")e.checked=v==e.value;else e.value=v})}
-restore();drawScreens();cols();lgs();ups();brand();
+restore();vchips();drawScreens();cols();lgs();ups();brand();
 function summary(){const L=["VECTOR ZERO · KWACHA YIELD DESIGN QUESTIONNAIRE"];Object.entries(S.f).forEach(([k,v])=>L.push(`${k}: ${Array.isArray(v)?v.join(", "):v}`));
  L.push("","APP NAME: "+S.name,"LOGO: "+(S.logo.id==="upload"?"own upload":S.logo.id==="K"?"K monogram":"icon "+S.logo.id));
  const cs=Object.entries(S.col);L.push("","COLOURS"+(S.palName?" ("+S.palName+")":""),cs.length?cs.map(([k,v])=>`  ${TONES.find(t=>t[0]===k)[1]}: ${v}`).join("\n"):"  (not chosen)");
  L.push("","SCREENS");SCR.forEach(([id,n])=>{const p=S.pick[id]||{choice:"",n:[],y:[],note:""};L.push(`${n}: ${p.choice?(p.choice==="current"?"keep current":p.choice==="other"?"something else":"design "+p.choice):"no choice"}`+(p.n.length?` | dislikes: ${p.n.join(", ")}`:"")+(p.y.length?` | likes: ${p.y.join(", ")}`:"")+(p.note?` | "${p.note}"`:""))});
  if(S.imgs.length){L.push("","IMAGES ("+S.imgs.length+" attached)");S.imgs.forEach((x,i)=>L.push(`${i+1}. ${x.name} [${PURPOSE.find(p=>p[0]===x.purpose)[1]}]: ${x.note||"(no note)"}`))}return L.join("\n")}
-$("#copy").onclick=async()=>{const t=summary();try{await navigator.clipboard.writeText(t);$("#msg").innerHTML='<span class=ok>Copied.</span> Paste it into a message and send it with your images.'}catch(e){prompt("Copy this:",t)}};
-$("#send").onclick=async()=>{const t=summary(),files=[];for(const i of S.imgs){try{const b=ORIG[i.id]||await (await fetch(i.data)).blob();files.push(new File([b],i.name||i.id+".jpg",{type:b.type||"image/jpeg"}))}catch(e){}}
- try{if(files.length&&navigator.canShare&&navigator.canShare({files})){await navigator.share({title:"Kwacha Yield design questionnaire",text:t,files});$("#msg").innerHTML='<span class=ok>Thank you!</span>';return}
- if(navigator.share){await navigator.share({title:"Kwacha Yield design questionnaire",text:t});$("#msg").innerHTML='<span class=ok>Thank you!</span>'+(files.length?" Please also send your images in the same chat.":"");return}}catch(e){if(e.name=="AbortError")return}
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download="kwacha-yield-answers.txt";a.click();$("#msg").innerHTML="Your answers were saved as a file. Please send it with your images."};
+const SB="https://goujuhhtjncfnkwuxglm.supabase.co",KEYB="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdvdWp1aGh0am5jZm5rd3V4Z2xtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwNDQ1ODQsImV4cCI6MjEwODYyMDU4NH0.UiWX8IHpdMxzCOtzLRcIRtG9f7Dht1nE7W0yLKc3UUw";
+const H={apikey:KEYB,Authorization:"Bearer "+KEYB};
+const uid=()=>crypto.randomUUID?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c=="x"?r:(r&3|8)).toString(16)});
+async function submit(){const btn=$("#send"),msg=$("#msg");btn.disabled=true;btn.textContent="Sending…";msg.textContent="";
+ try{const id=uid(),paths=[];let n=0;
+  for(const i of S.imgs){let b=null;const o=ORIG[i.id];if(o&&["image/jpeg","image/png","image/webp"].includes(o.type)&&o.size<5500000)b=o;else b=await (await fetch(i.data)).blob();
+   const ext=b.type==="image/png"?"png":b.type==="image/webp"?"webp":"jpg",path=`q/${id}/${++n}-${i.purpose}.${ext}`;
+   const r=await fetch(`${SB}/storage/v1/object/design-uploads/${path}`,{method:"POST",headers:{...H,"Content-Type":b.type,"x-upsert":"false"},body:b});if(!r.ok)throw new Error("image upload "+r.status);paths.push(path)}
+  const answers={f:S.f,pick:S.pick,col:S.col,palName:S.palName||null,name:S.name,logo:S.logo,imgs:S.imgs.map((x,k)=>({n:k+1,name:x.name,purpose:x.purpose,note:x.note}))};
+  const row={id,client:"esther",app_name:S.name.slice(0,60),colour_choice:S.palName||null,summary:summary(),answers,image_paths:paths,user_agent:navigator.userAgent.slice(0,300)};
+  const r=await fetch(`${SB}/rest/v1/design_responses`,{method:"POST",headers:{...H,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)});if(!r.ok)throw new Error("save "+r.status);
+  S.sent={id,at:new Date().toISOString()};save();msg.innerHTML='<span class=ok>Thank you! Your answers have been received.</span> You can change something and send again; we will use the latest.';btn.textContent="Send again"}
+ catch(e){msg.textContent="We could not send it just now. Check your internet and tap the button again. Your answers are safe on this phone.";btn.textContent="Try again"}
+ btn.disabled=false}
+$("#send").onclick=submit;
 function prog(){const f=S.f||{};let n=0;[(f["Shown on"]||[]).length,f["Rating: Overall look"],f["Biggest problem"],Object.values(S.pick).filter(p=>p.choice).length>=3,Object.keys(S.col).length||f.Brightness,S.name!=="Kwacha Yield"||S.logo.id!=="K",Object.values(S.pick).some(p=>p.n.length||p.note),S.imgs.length,f.Icons||f.Corners,f["Words tone"]].forEach(x=>{if(x)n++});const p=Math.round(n/10*100);$("#pb").style.width=p+"%";$("#pt").textContent=p+"%"}
 prog();
 </script></body></html>
