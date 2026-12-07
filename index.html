@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kwacha Yield</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F6F3FF;font:16px/1.5 Roboto,Arial,sans-serif;color:#1B1240}
+  main{max-width:420px;margin:24px;padding:32px 24px;background:#fff;border-radius:20px;box-shadow:0 8px 30px #1b124014;text-align:center}
+  .k{width:64px;height:64px;margin:0 auto 16px;border-radius:18px;background:#6C3BFF;color:#fff;font:700 36px/64px Arial,sans-serif}
+  h1{font-size:24px;margin:0 0 8px}p{margin:8px 0;color:#433A6B}
+  a.btn{display:block;margin:20px 0 4px;padding:14px;border-radius:99px;background:#4A1FD6;color:#fff;text-decoration:none;font-weight:700}
+  small{display:block;margin-top:16px;color:#50467A;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <div class="k">K</div>
+  <h1 id="h">Email confirmed</h1>
+  <p id="p">Your email is confirmed. Open the Kwacha Yield app and sign in.</p>
+  <a class="btn" id="open" href="kwachayield://">Open the app</a>
+  <small>Kwacha Yield is a student project by Vector Zero, Lusaka. All figures are simulated.</small>
+</main>
+<script>
+  // Only reads the link to choose the wording. Nothing is sent anywhere.
+  var raw = (location.hash || location.search || "").replace(/^[#?]/, "");
+  var q = new URLSearchParams(raw);
+  var h = document.getElementById("h"), p = document.getElementById("p"), a = document.getElementById("open");
+  if (q.get("error") || q.get("error_code")) {
+    h.textContent = "This link didn't work";
+    p.textContent = "It has expired or was already used. Open the Kwacha Yield app and ask for a new one.";
+    a.href = "kwachayield://";
+  } else if (q.get("type") === "recovery" && q.get("access_token")) {
+    h.textContent = "Reset your password";
+    p.textContent = "Tap the button on the phone that has the Kwacha Yield app, then choose a new password.";
+    a.textContent = "Continue in the app";
+    a.href = "kwachayield://reset-password#" + raw;
+  }
+</script>
+</body>
+</html>
